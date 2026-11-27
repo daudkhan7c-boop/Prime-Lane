@@ -80,6 +80,7 @@ try {
   assert.ok((await page.locator(".mobile-nav").getAttribute("class")).includes("open"), "Mobile menu should open");
   await page.locator('.mobile-nav a[href="/faq"]').click();
   await page.waitForURL(/page=faq/);
+  assert.ok(!(await page.locator(".mobile-nav").getAttribute("class")).includes("open"), "Mobile menu should close after navigation");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Mobile layout should not overflow horizontally");
 
   assert.deepEqual(pageErrors, [], "Browser should not emit uncaught JavaScript errors");
