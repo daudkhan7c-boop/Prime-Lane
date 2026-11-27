@@ -32,7 +32,8 @@
   $("#checkout-btn").addEventListener("click",()=>{const url=config.checkoutUrl||config.storeUrl;if(!state.cart.length){notify("Your bag is empty.");return}if(!url){notify("Connect SellAuth checkout in store-config.js before launch.");return}window.location.href=url});
   $("#newsletter").addEventListener("submit",e=>{e.preventDefault();$(".form-message").textContent="Newsletter endpoint not connected yet.";});
   document.addEventListener("submit",e=>{if(e.target.id==="feedback-form"){e.preventDefault();notify("Feedback endpoint is not connected yet.");}});
-  window.addEventListener("popstate",()=>{closeLayers();route()});\n  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLayers()});
+  window.addEventListener("popstate",()=>{closeLayers();route()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLayers()});
   $("#year").textContent=new Date().getFullYear();
   renderProducts();renderCart();route();
 })();
