@@ -63,7 +63,7 @@ try {
   assert.match(await page.locator("#product-detail").evaluate(el => el.textContent), /Checkout link is not configured yet/, "Product modal must not show a fake checkout link");
   await page.locator("#product-modal .close-btn").click();
 
-  await page.locator('.hero-actions a[href="/products"]').click();
+  await page.locator('.main-nav a[href="/products"]').click();
   await page.waitForURL(/page=products/);
   assert.match(await page.locator("#app").innerText(), /Shop the edit/);
   await page.locator(".site-header .wordmark").click();
