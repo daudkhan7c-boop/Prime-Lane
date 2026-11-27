@@ -38,11 +38,15 @@ try {
   assert.equal(await page.locator("#product-grid .product-card").count(), 4, "Homepage should render all configured demo products");
 
   const bodyColor = await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor);
-  assert.equal(bodyColor, "rgb(9, 11, 18)", "Dark Glow-inspired preview skin should be loaded");
+  assert.equal(bodyColor, "rgb(245, 248, 252)", "Navy and white brand skin should be loaded");
   const buttonBackground = await page.locator(".hero-actions .btn-dark").evaluate(el => getComputedStyle(el).backgroundImage);
-  assert.ok(buttonBackground.includes("gradient"), "Primary CTA should use the intended gradient button style");
+  assert.ok(buttonBackground.includes("rgb(11, 33, 68)") || buttonBackground.includes("#0b2144"), "Primary CTA should use the navy brand button");
 
-  await page.locator(".quick-add").first().click();
+  await page.locator(".product-card h3").first().click();
+  await page.waitForURL(/page=product%2Fprime-access/);
+  await page.locator(".product-page").waitFor();
+  assert.match(await page.locator(".product-page").innerText(), /Delivery|STOCK|GUARANTEE/);
+  await page.locator(".product-page [data-add]").click();
   await page.locator(".cart-trigger").click();
   assert.equal(await page.locator("#cart-items .cart-row").count(), 1, "Add-to-cart should populate the cart drawer");
   await page.locator('#cart-items [data-qty][data-delta="1"]').click();
@@ -56,11 +60,8 @@ try {
   assert.ok(await page.locator("#search-results .search-result").count() >= 1, "Search should return matching products");
   await page.locator("#search-modal .close-btn").click();
 
-  await page.locator(".product-card h3").first().click();
-  await page.locator("#product-modal.open").waitFor();
-  await page.locator("#product-detail h2").waitFor();
-  assert.match(await page.locator("#product-detail").evaluate(el => el.textContent), /Checkout link is not configured yet/, "Product modal must not show a fake checkout link");
-  await page.locator("#product-modal .close-btn").click();
+  await page.locator(".product-page").waitFor();
+  assert.match(await page.locator(".product-page").innerText(), /Everything you need to know/);
 
   await page.locator('.main-nav a[href="/products"]').click();
   await page.waitForURL(/page=products/);
@@ -85,7 +86,7 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Mobile layout should not overflow horizontally");
 
   assert.deepEqual(pageErrors, [], "Browser should not emit uncaught JavaScript errors");
-  console.log("Prime Lane browser smoke checks passed: desktop, mobile, cart, search, product modal, routes and history.");
+  console.log("Prime Lane browser smoke checks passed: desktop, mobile, cart, search, dedicated product pages, routes and history.");
 } finally {
   await browser.close();
   await new Promise(resolveClose => server.close(resolveClose));
