@@ -20,6 +20,10 @@ for (const match of html.matchAll(/href="\/(.*?)"/g)) {
   assert.ok(supportedRoutes.has(match[1]), `Unmapped internal route: /${match[1]}`);
 }
 assert.match(js, /requestedPage/, "Static preview must support query-based routes");
+assert.match(js, /path\.startsWith\("\/product\/"\)/, "Every configured product must have a dedicated detail route");
+assert.match(js, /function productPage\(p\)/, "Dedicated product detail layout must exist");
+assert.match(css, /--gold:#b5f34a/, "Electric lime accent must be configured");
+assert.match(css, /product-page-grid/, "Product detail layout styles must exist");
 assert.match(js, /popstate/, "Back/forward navigation must be handled");
 assert.match(css, /@media\(max-width:650px\)/, "Mobile breakpoint must exist");
 assert.match(css, /:focus-visible/, "Keyboard focus styling must exist");
