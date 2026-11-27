@@ -4,7 +4,8 @@
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const money = n => new Intl.NumberFormat(config.currencyLocale || "en-US",{style:"currency",currency:config.currency || "USD"}).format(Number(n)||0);
-  const state = {cart:[],filter:"all",search:""};\n  const homeMarkup=$("#app").innerHTML;
+  const state = {cart:[],filter:"all",search:""};
+  const homeMarkup=$("#app").innerHTML;
   const overlay=$("#overlay"), drawer=$("#cart-drawer"), toast=$("#toast");
   let toastTimer;
   const safe=(s)=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
