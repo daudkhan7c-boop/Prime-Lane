@@ -1,0 +1,97 @@
+{# Prime Lane — SellAuth-native homepage. Keep the generated SellAuth layout and global cart/login controls. #}
+{% extends "layouts/layout.njk" %}
+
+{% block content %}
+<main class="pl-home">
+  <section class="pl-hero">
+    <div class="pl-shell pl-hero__grid">
+      <div class="pl-hero__copy">
+        <p class="pl-eyebrow"><span></span> THE PRIME LANE EDIT</p>
+        <h1>Good finds.<br><em>Zero noise.</em></h1>
+        <p class="pl-lede">A focused collection of digital essentials, subscriptions and everyday upgrades. Find what you need, see the details clearly, and check out without the clutter.</p>
+        <div class="pl-actions">
+          <a class="pl-button pl-button--primary" href="/products">Explore products <span aria-hidden="true">↗</span></a>
+          <a class="pl-text-link" href="#pl-standard">Why Prime Lane <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="pl-proof"><span class="pl-proof__dot"></span><span>Clear listings. Straightforward shopping.</span></div>
+      </div>
+      <div class="pl-hero__visual" aria-label="Prime Lane featured collection">
+        <div class="pl-glow pl-glow--one"></div><div class="pl-glow pl-glow--two"></div>
+        <div class="pl-orbit pl-orbit--one"></div><div class="pl-orbit pl-orbit--two"></div>
+        <div class="pl-feature-card">
+          <div class="pl-feature-card__top"><span>PL / 001</span><span>THE EDIT</span></div>
+          <div class="pl-feature-card__mark">P<span>.</span></div>
+          <div><p>LESS SCROLLING.</p><strong>More of<br>what matters.</strong></div>
+          <div class="pl-feature-card__bottom"><span>PRIME LANE</span><span>DISCOVER ↗</span></div>
+        </div>
+        <span class="pl-float pl-float--top">CURATED, NOT CROWDED</span>
+        <span class="pl-float pl-float--bottom">A BETTER WAY TO SHOP</span>
+      </div>
+    </div>
+    <div class="pl-shell pl-hero__foot"><span>BUILT AROUND THE BUYER</span><span class="pl-foot-line"></span><span>PRIME LANE / 2026</span></div>
+  </section>
+
+  <section class="pl-trust" aria-label="Shopping principles">
+    <div class="pl-shell pl-trust__grid">
+      <span><i>01</i> Clear product details</span>
+      <span><i>02</i> Checkout powered by SellAuth</span>
+      <span><i>03</i> Support when you need it</span>
+    </div>
+  </section>
+
+  <section class="pl-section" id="pl-products">
+    <div class="pl-shell">
+      <div class="pl-section-head">
+        <div><p class="pl-eyebrow">THE COLLECTION</p><h2>Find your next <em>favourite.</em></h2><p class="pl-section-note">Browse the current Prime Lane collection.</p></div>
+        <a class="pl-text-link" href="/products">View all products <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="pl-product-grid">
+        {% if products %}
+          {% for product in products %}
+            {% include "snippets/product-card.njk" %}
+          {% endfor %}
+        {% else %}
+          <div class="pl-empty"><span>THE COLLECTION</span><h3>New finds are on the way.</h3><p>There are no products available right now. Check back soon.</p></div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="pl-standard" id="pl-standard">
+    <div class="pl-shell pl-standard__grid">
+      <div class="pl-standard__intro"><p class="pl-eyebrow">THE PRIME STANDARD</p><h2>Simple by<br><em>design.</em></h2><p>Good shopping should feel clear from the first click to the final confirmation.</p></div>
+      <article><span>01 / DISCOVER</span><div class="pl-icon">⌕</div><h3>Find it faster.</h3><p>Browse the collection and get to the products that matter to you.</p></article>
+      <article><span>02 / CHOOSE</span><div class="pl-icon">◇</div><h3>Know what you're buying.</h3><p>Review product information and available options before you order.</p></article>
+      <article><span>03 / CHECK OUT</span><div class="pl-icon">↗</div><h3>Checkout with confidence.</h3><p>Payments and order processing are handled by SellAuth's checkout.</p></article>
+    </div>
+  </section>
+
+  <section class="pl-steps">
+    <div class="pl-shell">
+      <div class="pl-section-head"><div><p class="pl-eyebrow">A FEW SIMPLE STEPS</p><h2>From browse to <em>done.</em></h2></div><p class="pl-section-note">No unnecessary detours.</p></div>
+      <div class="pl-step-grid">
+        <article><b>01</b><h3>Choose your product</h3><p>Explore the catalogue and select the product or option you want.</p></article>
+        <article><b>02</b><h3>Review your order</h3><p>Check your selection and enter the details requested at checkout.</p></article>
+        <article><b>03</b><h3>Complete checkout</h3><p>Follow the secure SellAuth checkout flow and your order confirmation.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pl-faq">
+    <div class="pl-shell pl-faq__grid">
+      <div><p class="pl-eyebrow">GOOD TO KNOW</p><h2>Questions,<br><em>answered.</em></h2><p>Need more detail before ordering?</p><a class="pl-text-link" href="/faq">Visit the help desk <span aria-hidden="true">↗</span></a></div>
+      <div class="pl-faq-list">
+        <details><summary>How do I place an order?<span>+</span></summary><p>Choose a product, review its available options, then continue through the SellAuth checkout.</p></details>
+        <details><summary>Which payment methods are available?<span>+</span></summary><p>The payment methods available to you are displayed during checkout.</p></details>
+        <details><summary>How will I receive my purchase?<span>+</span></summary><p>Delivery depends on the product. Check its listing and the order confirmation for the fulfilment details.</p></details>
+        <details><summary>Where can I get help with an order?<span>+</span></summary><p>Use the customer account and support options available in the storefront.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="pl-bottom-cta">
+    <div class="pl-shell"><p class="pl-eyebrow">THE PRIME LANE EDIT</p><h2>Your next good find<br>is <em>waiting.</em></h2><a class="pl-button pl-button--light" href="/products">Explore the collection <span aria-hidden="true">↗</span></a></div>
+    <div class="pl-bottom-cta__orb" aria-hidden="true"></div>
+  </section>
+</main>
+{% endblock %}
