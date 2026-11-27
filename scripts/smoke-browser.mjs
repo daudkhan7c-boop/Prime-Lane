@@ -39,8 +39,8 @@ try {
 
   const bodyColor = await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor);
   assert.equal(bodyColor, "rgb(245, 248, 252)", "Navy and white brand skin should be loaded");
-  const buttonBackground = await page.locator(".hero-actions .btn-dark").evaluate(el => getComputedStyle(el).backgroundImage);
-  assert.ok(buttonBackground.includes("rgb(11, 33, 68)") || buttonBackground.includes("#0b2144"), "Primary CTA should use the navy brand button");
+  const buttonBackground = await page.locator(".hero-actions .btn-dark").evaluate(el => getComputedStyle(el).backgroundColor);
+  assert.equal(buttonBackground, "rgb(11, 33, 68)", "Primary CTA should use the navy brand button");
 
   await page.locator(".product-card h3").first().click();
   await page.waitForURL(/page=product%2Fprime-access/);
@@ -61,7 +61,7 @@ try {
   await page.locator("#search-modal .close-btn").click();
 
   await page.locator(".product-page").waitFor();
-  assert.match(await page.locator(".product-page").innerText(), /Everything you need to know/);
+  assert.match(await page.locator(".product-page").innerText(), /Everything you\\s+need to know/);
 
   await page.locator('.main-nav a[href="/products"]').click();
   await page.waitForURL(/page=products/);
