@@ -21,7 +21,7 @@ sellauth-theme list-ids
 sellauth-theme pull --theme YOUR_THEME_ID
 ```
 
-Copy the files in this folder into the pulled theme, keeping the generated `layouts/layout.njk`. Add the stylesheet and script to the generated layout using its existing asset conventions, then run:
+Copy the files in this folder into the pulled theme, keeping the generated `layouts/layout.njk`. The asset include is provided in `snippets/prime-lane-assets.njk`; include it in the generated layout's `<head>` block (the CSS loads there and the JS is deferred), then run:
 
 ```bash
 sellauth-theme watch --theme YOUR_THEME_ID
