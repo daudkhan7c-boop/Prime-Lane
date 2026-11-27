@@ -61,7 +61,7 @@ try {
   await page.locator("#search-modal .close-btn").click();
 
   await page.locator(".product-page").waitFor();
-  assert.match(await page.locator(".product-page").innerText(), /Everything you\\s+need to know/);
+  assert.match(await page.locator(".product-page").innerText(), /Everything you\s+need to know/);
 
   await page.locator('.main-nav a[href="/products"]').click();
   await page.waitForURL(/page=products/);
