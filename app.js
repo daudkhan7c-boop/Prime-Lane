@@ -9,7 +9,8 @@
   const overlay=$("#overlay"), drawer=$("#cart-drawer"), toast=$("#toast");
   let toastTimer;
   const safe=(s)=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  function safeHttpsUrl(value){try{const url=new URL(String(value||""),location.href);return url.protocol==="https:"?url.href:""}catch{return ""}}\n  function notify(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
+  function safeHttpsUrl(value){try{const url=new URL(String(value||""),location.href);return url.protocol==="https:"?url.href:""}catch{return ""}}
+  function notify(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
   function openLayer(el){overlay.classList.add("show");el.classList.add("open");document.body.style.overflow="hidden"}
   function closeLayers(){overlay.classList.remove("show");$$(".drawer,.modal").forEach(x=>x.classList.remove("open"));document.body.style.overflow=""}
   function art(p){return '<div class="product-art"><span>PL.</span><small>PRIME LANE</small></div>'}
