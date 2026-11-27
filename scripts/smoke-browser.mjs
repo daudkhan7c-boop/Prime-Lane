@@ -59,7 +59,7 @@ try {
   await page.locator(".product-card h3").first().click();
   await page.locator("#product-modal.open").waitFor();
   await page.locator("#product-detail h2").waitFor();
-  assert.match(await page.locator("#product-detail").innerText(), /Checkout link is not configured yet/, "Product modal must not show a fake checkout link");
+  assert.match(await page.locator("#product-detail").evaluate(el => el.textContent), /Checkout link is not configured yet/, "Product modal must not show a fake checkout link");
   await page.locator("#product-modal .close-btn").click();
 
   await page.locator('.hero-actions a[href="/products"]').click();
