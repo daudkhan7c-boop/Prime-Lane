@@ -14,5 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install --no-save nunjucks
+      - run: npm install --no-save nunjucks playwright
+      - run: npx playwright install --with-deps chromium
       - run: npm run check
+      - run: npm run browser:check
