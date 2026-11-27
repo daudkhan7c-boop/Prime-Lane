@@ -105,3 +105,25 @@
 .pl-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
 .pl-reveal.pl-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.pl-reveal{opacity:1;transform:none;transition:none}}
+
+
+/* Prime Lane brand refresh: deep navy, white, electric lime */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap');
+:root{--pl-bg:#07172f;--pl-panel:#0e2342;--pl-panel-2:#15345c;--pl-ink:#f7faff;--pl-muted:#aabbd2;--pl-line:#294365;--pl-accent:#c2f66b;--pl-accent-2:#78a9ed}
+.pl-home{font-family:'Manrope',Arial,sans-serif;background:var(--pl-bg)}
+.pl-hero{background:radial-gradient(ellipse at 78% 32%,#c2f66b18,transparent 36%),linear-gradient(180deg,#0b2144 0%,var(--pl-bg) 100%)}
+.pl-hero h1,.pl-section h2,.pl-standard h2,.pl-steps h2,.pl-faq h2,.pl-bottom-cta h2,.pl-feature-card strong,.pl-product-card h3,.pl-standard article h3,.pl-step-grid h3,.pl-faq-list summary{font-family:'Sora',sans-serif}
+.pl-eyebrow,.pl-hero h1 em,.pl-section h2 em,.pl-standard h2 em,.pl-steps h2 em,.pl-faq h2 em,.pl-bottom-cta h2 em,.pl-icon,.pl-product-card h3 a:hover{color:var(--pl-accent)}
+.pl-eyebrow span,.pl-proof__dot{background:var(--pl-accent)}
+.pl-button--primary{background:var(--pl-accent);color:#07172f;box-shadow:0 8px 30px #c2f66b24}
+.pl-button--primary:hover{box-shadow:0 12px 34px #c2f66b40}
+.pl-product-card__image{background:radial-gradient(ellipse at 50% 40%,#234b78,#101f38 70%);border-color:#294365}
+.pl-product-placeholder{border-color:#c2f66b66;background:linear-gradient(145deg,#18395f,#091a32);box-shadow:0 15px 55px #0008,0 0 35px #c2f66b12}
+.pl-product-placeholder b{color:var(--pl-accent)}
+.pl-product-card__badge{background:var(--pl-accent);color:#07172f}
+.pl-product-card__price{color:#fff}
+.pl-standard,.pl-faq{background:#0a1d39;border-color:#294365}
+.pl-bottom-cta{background:linear-gradient(110deg,#123d70,#0b2144 58%,#07172f)}
+.pl-bottom-cta h2 em{color:var(--pl-accent)}
+.pl-button--light{background:var(--pl-accent);color:#07172f}
+.pl-trust{background:#091b35}
