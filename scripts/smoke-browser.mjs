@@ -56,8 +56,9 @@ try {
   assert.ok(await page.locator("#search-results .search-result").count() >= 1, "Search should return matching products");
   await page.locator("#search-modal .close-btn").click();
 
-  await page.locator(".product-card").first().click();
-  assert.ok((await page.locator("#product-modal").getAttribute("class")).includes("open"), "Product card should open details");
+  await page.locator(".product-card h3").first().click();
+  await page.locator("#product-modal.open").waitFor();
+  await page.locator("#product-detail h2").waitFor();
   assert.match(await page.locator("#product-detail").innerText(), /Checkout link is not configured yet/, "Product modal must not show a fake checkout link");
   await page.locator("#product-modal .close-btn").click();
 
