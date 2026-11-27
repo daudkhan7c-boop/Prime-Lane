@@ -1,33 +1,31 @@
-# Prime Lane — storefront theme
+# Prime Lane
 
-A responsive, premium ivory / charcoal / muted-gold storefront starter inspired by the Marble / Glow SellAuth visual direction.
+Prime Lane currently has two distinct deliverables:
 
-## Included
-- Responsive editorial homepage and product catalogue
-- Category filters, product detail modal and search
-- Cart drawer with quantity controls
-- Mobile navigation, FAQ, feedback and status route shells
-- Central store configuration in `store-config.js`
+1. **Standalone preview** — root `index.html`, `styles.css`, `app.js` and `store-config.js`. This is a browser preview only. It uses sample products and does not process real orders.
+2. **SellAuth-native theme source** — `sellauth-theme/`. This contains a Nunjucks homepage, reusable product card, responsive dark storefront styling and small progressive-enhancement script, designed against the public Glow demo's page structure and native SellAuth cart/login behavior.
 
-## Run locally
-Serve this directory with any static HTTP server (VS Code Live Server or `python -m http.server 4173`). Open the served URL.
+## Open the standalone preview
 
-## Connect SellAuth before launch
-Edit `store-config.js` and set your real SellAuth storefront, hosted checkout, customer portal and support URLs. Replace all sample catalogue entries with real products, prices, variants and SellAuth product IDs.
+Run VS Code Live Server from the repository root and open `index.html`. Internal preview routes are handled through query parameters so navigation works on static hosting without an SPA rewrite. The preview is not a production checkout.
 
-**Important:** sample catalogue/cart are front-end demo data. This theme does not create orders, verify payments, reserve inventory, send OTPs or deliver products. Those functions must be connected to SellAuth's real hosted checkout / supported APIs. Never put private API keys in browser JavaScript. Real six-digit email OTP must be issued and verified by SellAuth or a server-side auth integration; the sign-in panel links to the configured customer portal rather than faking authentication.
+## SellAuth theme integration
 
-## Launch checklist
-- [ ] Map this frontend to SellAuth's supported native theme/template system and template variables.
-- [ ] Connect actual products, variants, stock and checkout.
-- [ ] Verify order creation, payment, inventory and fulfilment end to end.
-- [ ] Connect customer auth / email OTP.
-- [ ] Configure feedback, newsletter and support endpoints.
-- [ ] Publish reviewed Privacy, Terms, Refund and Cookie policies.
-- [ ] Replace illustrative review copy with verified reviews.
-- [ ] Test mobile, keyboard navigation, contrast, links and 404 behavior.
+SellAuth themes are Nunjucks templates with assets and a generated platform layout. The native source in `sellauth-theme/` intentionally does not replace the generated global layout: that layout owns platform cart, customer login/OTP, and other native controls.
 
-## Routes
-`/`, `/products`, `/products/general`, `/faq`, `/feedback`, `/status`, `/privacy`, `/terms`.
+Follow `sellauth-theme/README.md` to create or pull your actual theme using the official SellAuth Theme CLI, merge these files into the generated theme, and preview it with `sellauth-theme watch`. The generated layout and its exact context must be checked before pushing.
 
-For static hosting, configure an SPA fallback to `index.html`, or port these screens into the native SellAuth theme system.
+## Checkout, OTP and security
+
+- Keep SellAuth's own cart and checkout integration; do not simulate payment success in browser code.
+- The Glow reference exposes native email-code customer login. Prime Lane must use the platform's real OTP flow rather than generating a fake code.
+- Never put SellAuth API keys, webhook secrets or email-provider credentials in frontend JavaScript.
+- A separate guest-checkout OTP gate beyond SellAuth's built-in flow requires a server-side design and credentials; it is not implemented in this repository yet.
+
+## Quality checks
+
+`npm run check` runs JavaScript syntax checks and static preview assertions. GitHub Actions is configured to run the same checks on pushes and pull requests.
+
+## Not yet launch-approved
+
+The real SellAuth theme has not been pulled, watched, pushed or applied to a shop from this repository. Live product IDs, stock, variants, payment methods, fulfilment, customer login, legal policies, support destinations and a real test order still need verification in the target SellAuth shop. Do not treat the demo products, review copy or policy shells as production data.
