@@ -24,7 +24,7 @@ Follow `sellauth-theme/README.md` to create or pull your actual theme using the 
 
 ## Quality checks
 
-`npm run check` runs JavaScript syntax checks and static preview assertions. GitHub Actions is configured to run the same checks on pushes and pull requests.
+`npm run check` runs JavaScript syntax checks, static preview assertions and Nunjucks template compilation. `npm run browser:check` launches Chromium and smoke-tests desktop/mobile layout, product cards, cart quantity controls, search, modal behavior, route navigation, browser history and mobile navigation. GitHub Actions runs both suites on pushes and pull requests.
 
 ## Not yet launch-approved
 
