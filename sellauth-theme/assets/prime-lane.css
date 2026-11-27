@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap');
 :root{--pl-bg:#090b12;--pl-panel:#111522;--pl-panel-2:#171d2c;--pl-ink:#f3f5fb;--pl-muted:#929bad;--pl-line:#252c3d;--pl-accent:#8b7cff;--pl-accent-2:#5e9cff;--pl-shell:1200px}
 .pl-home{background:var(--pl-bg);color:var(--pl-ink);font-family:'DM Sans',Arial,sans-serif;overflow:hidden}
 .pl-home *{box-sizing:border-box}
@@ -108,7 +108,7 @@
 
 
 /* Prime Lane brand refresh: deep navy, white, electric lime */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap');
+
 :root{--pl-bg:#07172f;--pl-panel:#0e2342;--pl-panel-2:#15345c;--pl-ink:#f7faff;--pl-muted:#aabbd2;--pl-line:#294365;--pl-accent:#c2f66b;--pl-accent-2:#78a9ed}
 .pl-home{font-family:'Manrope',Arial,sans-serif;background:var(--pl-bg)}
 .pl-hero{background:radial-gradient(ellipse at 78% 32%,#c2f66b18,transparent 36%),linear-gradient(180deg,#0b2144 0%,var(--pl-bg) 100%)}
