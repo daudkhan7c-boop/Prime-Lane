@@ -26,6 +26,8 @@ Follow `sellauth-theme/README.md` to create or pull your actual theme using the 
 
 `npm run check` runs JavaScript syntax checks, static preview assertions and Nunjucks template compilation. `npm run browser:check` launches Chromium and smoke-tests desktop/mobile layout, product cards, cart quantity controls, search, modal behavior, route navigation, browser history and mobile navigation. GitHub Actions runs both suites on pushes and pull requests.
 
-See [LAUNCH-READINESS.md](./LAUNCH-READINESS.md) for the verified checks and remaining production blockers.\n\n## Not yet launch-approved
+See [LAUNCH-READINESS.md](./LAUNCH-READINESS.md) for the verified checks and remaining production blockers.
+
+## Not yet launch-approved
 
 The real SellAuth theme has not been pulled, watched, pushed or applied to a shop from this repository. Live product IDs, stock, variants, payment methods, fulfilment, customer login, legal policies, support destinations and a real test order still need verification in the target SellAuth shop. Do not treat the demo products, review copy or policy shells as production data.
