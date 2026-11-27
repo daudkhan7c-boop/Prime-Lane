@@ -76,3 +76,41 @@ h1 em,h2 em{color:#a49aff}
 .page-hero h1,.page-hero h2{color:#f3f5fb}.page-hero p,.page-content p{color:#a4adc0}
 .status-line{border-color:#30384c;color:#e7eaf3}
 @media(max-width:650px){.mobile-nav{background:#0e121d;border-color:#30384c}.mobile-nav a{border-color:#252c3d;color:#e5e8f2}}
+
+
+/* Prime Lane brand refresh: navy / white / electric lime */
+:root{--paper:#f5f8fc;--paper2:#eaf0f8;--ink:#091a35;--muted:#63728a;--line:#d9e2ef;--gold:#b5f34a;--serif:'Sora',sans-serif;--sans:'Manrope',Arial,sans-serif;--wrap:1240px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+h1,h2,h3,.hero-card strong,.product-art span,.section-heading h2,.story-copy h2,.feature-top h2,.faq-band h2{font-family:'Sora',sans-serif}
+.announcement{background:#07172f;color:#fff}.announcement>span,.announcement a{color:#c2f66b}
+.site-header{background:rgba(245,248,252,.95);border-color:var(--line)}
+.wordmark b,.eyebrow,.hero-index span,.trust-strip b,.product-meta span:last-child,.stars{color:#75a91d}
+.btn-dark,.pill.active,.pill:hover{background:#0b2144;color:#fff}.btn-dark:hover{background:#153766}
+.btn-outline{border-color:#aabbd2}.text-link{border-color:#a9c46e}
+.hero-art:before{background:#e4edf8}.art-orbit{border-color:#c0d1e6}.hero-sun{background:#c2f66b}
+.card-front{background:#0b2144;color:#fff}.card-back{background:#dce7f4}
+.product-visual{background:#e8eff8}.product-visual:before{border-color:#c8d7e9}
+.product-art{background:linear-gradient(145deg,#16396c,#07172f);box-shadow:12px 17px 25px #07172f20}
+.product-card:nth-child(2n) .product-art{background:linear-gradient(145deg,#c2f66b,#6f9f26)}
+.product-card:nth-child(3n) .product-art{background:linear-gradient(145deg,#244b80,#0a1d3b)}
+.product-tag,.quick-add{background:#c2f66b;color:#07172f}
+.promo-band{background:linear-gradient(115deg,#07172f,#123d70 65%,#1b4d7e)}
+.promo-band em{color:#c2f66b}.promo-stamp{color:#c2f66b;border-color:#c2f66b}
+.site-footer{background:#07172f;color:#f4f7fc}.footer-bottom{border-color:#263b59}
+.product-card-link{display:block;color:inherit;text-decoration:none}.product-card-link:hover .product-link{color:#659719}
+.product-page{max-width:1240px;margin:auto;padding:24px 34px 90px}
+.product-breadcrumb{display:flex;gap:10px;align-items:center;color:#72829a;font-size:11px;margin:10px 0 28px}.product-breadcrumb b{color:#0b2144}
+.product-page-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,78px);align-items:start}
+.product-page-visual{min-height:520px;background:radial-gradient(circle at 50% 42%,#dce9f8,#edf3fa 60%);border:1px solid #d9e2ef;display:grid;place-items:center;position:relative;overflow:hidden}
+.product-page-visual:before{content:"";position:absolute;width:380px;height:380px;border:1px solid #c6d7eb;border-radius:50%;box-shadow:0 0 0 34px #ffffff45,0 0 0 68px #ffffff30}
+.product-page-visual .product-art{width:210px;height:265px;z-index:1;transform:rotate(-5deg);border-radius:14px}.product-page-visual .product-art span{font-size:58px}.product-page-stamp{position:absolute;bottom:22px;left:24px;font-size:9px;letter-spacing:.2em;color:#71839d}
+.product-page-title-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.product-page-title-row h1{font-size:clamp(38px,4.5vw,58px);margin:14px 0 5px;letter-spacing:-.06em}.product-page-badge{background:#c2f66b;color:#07172f;padding:7px 10px;font-size:9px;font-weight:800;text-transform:uppercase}
+.product-rating{font-size:11px;color:#71819a;margin:8px 0 22px}.product-rating b{color:#315b16}
+.product-lede{font-size:14px;line-height:1.8;color:#4f607a;max-width:520px}
+.product-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}.product-facts>div{padding:14px;background:#edf3fa;border:1px solid #dce5f0}.product-facts small,.product-buy-panel small,.payment-methods>small{display:block;font-size:8px;letter-spacing:.15em;color:#71819a;margin-bottom:8px}.product-facts b{font-size:11px;line-height:1.5}
+.product-buy-panel{display:flex;align-items:center;justify-content:space-between;padding:19px 0;border-top:1px solid #d9e2ef;border-bottom:1px solid #d9e2ef}.product-buy-panel strong{font:700 30px 'Sora',sans-serif;color:#0b2144}.btn-lime{background:#c2f66b;color:#07172f;font-weight:800;border:0}.btn-lime:hover{background:#aee83b}.btn-lime:disabled{opacity:.5;cursor:not-allowed}
+.product-checkout-link{display:inline-block;margin-top:16px;color:#254b7e;font-size:11px;text-decoration:underline;text-underline-offset:4px}.product-assurances{display:grid;gap:12px;margin-top:24px}.product-assurances>div{display:grid;grid-template-columns:145px 1fr;gap:14px;font-size:10px;line-height:1.6}.product-assurances b{color:#0b2144}.product-assurances span{color:#71819a}
+.payment-methods{margin-top:22px}.payment-methods>div{display:flex;gap:7px;flex-wrap:wrap}.payment-methods span{padding:8px 11px;border:1px solid #d9e2ef;background:#fff;font-size:10px}
+.product-description{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;padding:75px 0;border-bottom:1px solid #d9e2ef}.product-description h2{font:700 34px/1.12 'Sora',sans-serif;letter-spacing:-.05em;margin:12px 0}.product-description h2 em{color:#729d2c;font-style:normal}.product-description ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}.product-description li{padding:0 0 14px 24px;border-bottom:1px solid #e0e8f2;position:relative;color:#4f607a;font-size:12px;line-height:1.8}.product-description li:before{content:"✓";position:absolute;left:0;color:#6d9f21;font-weight:800}
+.bought-together{padding:70px 0 0}.bought-together .section-heading{margin-bottom:28px}.bought-together .product-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.product-page{padding:18px 18px 65px}.product-page-grid{grid-template-columns:1fr;gap:26px}.product-page-visual{min-height:340px}.product-page-visual:before{width:260px;height:260px}.product-page-visual .product-art{width:160px;height:205px}.product-facts{gap:7px}.product-facts>div{padding:10px}.product-facts b{font-size:10px}.product-description{grid-template-columns:1fr;gap:20px;padding:55px 0}.bought-together .product-grid{grid-template-columns:repeat(2,1fr)}}
