@@ -3,7 +3,7 @@
 Prime Lane currently has two distinct deliverables:
 
 1. **Standalone preview** — root `index.html`, `styles.css`, `app.js` and `store-config.js`. This is a browser preview only. It uses sample products and does not process real orders.
-2. **SellAuth-native theme source** — `sellauth-theme/`. This contains a Nunjucks homepage, reusable product card, responsive dark storefront styling and small progressive-enhancement script, designed against the public Glow demo's page structure and native SellAuth cart/login behavior.
+2. **SellAuth-native theme source** — `sellauth-theme/`. This contains a Nunjucks homepage, reusable product card, responsive dark storefront styling and small progressive-enhancement script, built around the Marble-inspired editorial composition while preserving native SellAuth cart and login behavior.
 
 ## Open the previews
 
