@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "check": "node --check app.js && node --check store-config.js && node --check sellauth-theme/assets/prime-lane.js && node scripts/check-preview.mjs && node scripts/check-theme.mjs",
+    "check": "node --check app.js && node --check store-config.js && node --check sellauth-theme/assets/prime-lane.js && node scripts/check-preview.mjs && node scripts/check-theme.mjs && node scripts/test-theme-integration.mjs",
     "browser:check": "node scripts/smoke-browser.mjs",
-    "preview:marble": "node scripts/build-marble-preview.mjs"
+    "preview:marble": "node scripts/build-marble-preview.mjs",
+    "theme:integrate": "node sellauth-theme/scripts/integrate-theme.mjs"
   }
 }
