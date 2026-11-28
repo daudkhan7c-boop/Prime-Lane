@@ -1,0 +1,8 @@
+<section class="mh-benefits component" id="why-us" data-component-id="{{ componentId }}">
+  <div class="mh-container mh-benefit-grid">
+    <div><p class="mh-eyebrow">{{ properties.eyebrow | default("THE PRIME STANDARD") | renderString }}</p><h2>{{ properties.title | default("Thoughtful by") | renderString }}<br><em>{{ properties.emphasis | default("design.") | renderString }}</em></h2></div>
+    {% for item in properties.items | default([]) %}
+      <article><span>{{ item.number | renderString }}</span><h3>{{ item.title | renderString }}</h3><p>{{ item.description | renderString }}</p></article>
+    {% endfor %}
+  </div>
+</section>
