@@ -16,5 +16,6 @@ jobs:
           node-version: 20
       - run: npm install --no-save nunjucks playwright
       - run: npx playwright install --with-deps chromium
+      - run: npm run preview:marble
       - run: npm run check
       - run: npm run browser:check
