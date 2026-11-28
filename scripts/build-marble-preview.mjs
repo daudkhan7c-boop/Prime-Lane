@@ -49,7 +49,9 @@ const shell = `<!doctype html>
     <a class="preview-brand" href="/marble-preview.html">PRIME <span>LANE.</span></a>
     <nav class="preview-nav" aria-label="Preview navigation"><a href="#products">Collection</a><a href="#why-us">Our standard</a><a href="#why-us">About</a></nav>
   </header>
+  <main class="marble-home components mh-home">
   ${sections}
+  </main>
   <footer class="preview-footer">PRIME LANE · MARBLE-STYLE STOREFRONT PREVIEW</footer>
 </body>
 </html>`;
