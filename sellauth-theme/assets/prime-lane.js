@@ -1,27 +1,17 @@
 (() => {
-  const root = document.querySelector('.pl-home');
-  if (!root) return;
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduceMotion && 'IntersectionObserver' in window) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('pl-visible');
+          entry.target.classList.add('mh-is-visible');
           observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12 });
-    root.querySelectorAll('.pl-product-card,.pl-standard article,.pl-step-grid article').forEach(node => {
-      node.classList.add('pl-reveal');
-      observer.observe(node);
+    document.querySelectorAll('.mh-product-card,.mh-benefit-grid article,.mh-quote blockquote').forEach(el => {
+      el.classList.add('mh-reveal');
+      observer.observe(el);
     });
   }
-  root.querySelectorAll('.pl-faq-list details').forEach(item => {
-    item.addEventListener('toggle', () => {
-      if (!item.open) return;
-      root.querySelectorAll('.pl-faq-list details').forEach(other => {
-        if (other !== item) other.open = false;
-      });
-    });
-  });
 })();
