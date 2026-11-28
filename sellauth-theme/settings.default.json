@@ -1,0 +1,78 @@
+{
+  "templates": {
+    "shop": {
+      "layout": "master",
+      "components": {
+        "hero": {
+          "type": "hero",
+          "properties": {
+            "eyebrow": "THE PRIME LANE EDIT",
+            "title": "Everything you need.",
+            "emphasis": "Nothing you don't.",
+            "subtitle": "Discover thoughtfully selected digital products, subscriptions and everyday essentials. Clear details, straightforward shopping, and a store designed around you.",
+            "cta": "/products",
+            "cta_text": "Explore products",
+            "secondary_text": "Why shop with us",
+            "note": "Curated finds. No unnecessary clutter.",
+            "art_title": "A better way to shop."
+          }
+        },
+        "marquee": {
+          "type": "marquee",
+          "properties": {}
+        },
+        "products": {
+          "type": "products",
+          "properties": {
+            "eyebrow": "THE COLLECTION",
+            "title": "Find your next",
+            "emphasis": "favourite.",
+            "link_text": "View all products ↗"
+          }
+        },
+        "benefits": {
+          "type": "benefits",
+          "properties": {
+            "eyebrow": "THE PRIME STANDARD",
+            "title": "Thoughtful by",
+            "emphasis": "design.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Easy to explore",
+                "description": "Find what you are looking for without unnecessary clutter."
+              },
+              {
+                "number": "02",
+                "title": "Clear before checkout",
+                "description": "Review product information and available options before you order."
+              },
+              {
+                "number": "03",
+                "title": "Secure checkout",
+                "description": "Payments and order processing are handled by SellAuth checkout."
+              }
+            ]
+          }
+        },
+        "quote": {
+          "type": "quote",
+          "properties": {
+            "eyebrow": "A NOTE FROM PRIME LANE",
+            "quote": "The best experience is the one that feels effortless."
+          }
+        }
+      },
+      "components_order": [
+        "hero",
+        "marquee",
+        "products",
+        "benefits",
+        "quote"
+      ]
+    }
+  },
+  "global": {
+    "properties": {}
+  }
+}
