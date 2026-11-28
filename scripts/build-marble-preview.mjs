@@ -5,6 +5,8 @@ const env = nunjucks.configure(["sellauth-theme"], {
   autoescape: true,
   throwOnUndefined: false
 });
+env.addFilter("renderString", value => new nunjucks.runtime.SafeString(String(value ?? "")));
+env.addFilter("shopUrl", value => String(value ?? ""));
 const settings = JSON.parse(fs.readFileSync("sellauth-theme/settings.default.json", "utf8"));
 const products = [
   { name: "Prime Access", url: "/product/prime-access", image: "", price: "$9.99", description: "A considered digital essential, ready when you are." },
