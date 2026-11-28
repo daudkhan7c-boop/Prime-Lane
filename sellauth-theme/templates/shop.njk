@@ -1,0 +1,6 @@
+{# SellAuth homepage wrapper. The generated master layout and global components remain platform-owned. #}
+<div class="components mh-home">
+  {% for componentId in components_order %}
+    {% render_component componentId %}
+  {% endfor %}
+</div>
