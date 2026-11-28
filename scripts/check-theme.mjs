@@ -5,9 +5,9 @@ import nunjucks from "nunjucks";
 const env = nunjucks.configure(["scripts/fixtures", "sellauth-theme"], { autoescape: true });
 env.addFilter("assetUrl", file => "/sellauth-theme/assets/" + String(file).split("/").pop());
 for (const file of [
-  "sellauth-theme/templates/home.njk",
+  "sellauth-theme/templates/shop.njk",
   "sellauth-theme/snippets/product-card.njk",
-  "sellauth-theme/snippets/prime-lane-assets.njk"
+  "sellauth-theme/components/hero.njk", "sellauth-theme/components/marquee.njk", "sellauth-theme/components/products.njk", "sellauth-theme/components/benefits.njk", "sellauth-theme/components/quote.njk"
 ]) {
   nunjucks.compile(readFileSync(file, "utf8"));
   console.log(`Nunjucks syntax OK: ${file}`);
