@@ -1,0 +1,19 @@
+<section class="mh-hero component" data-component-id="{{ componentId }}">
+  <div class="mh-container mh-hero__grid">
+    <div class="mh-hero__copy">
+      <p class="mh-eyebrow">{{ properties.eyebrow | default("THE PRIME LANE EDIT") | renderString }}</p>
+      <h1>{{ properties.title | default("Everything you need.") | renderString }}<br><em>{{ properties.emphasis | default("Nothing you don't.") | renderString }}</em></h1>
+      <p class="mh-lede">{{ properties.subtitle | default("Discover thoughtfully selected digital products, subscriptions and everyday essentials.") | renderString }}</p>
+      <div class="mh-actions">
+        <a class="mh-button mh-button--dark" href="{{ properties.cta | default('/products') | shopUrl }}">{{ properties.cta_text | default("Explore products") | renderString }} <span aria-hidden="true">↗</span></a>
+        <a class="mh-text-link" href="#why-us">{{ properties.secondary_text | default("Why shop with us") | renderString }}</a>
+      </div>
+      <div class="mh-proof"><span class="mh-proof__stars" aria-hidden="true">✳</span><span>{{ properties.note | default("Curated finds. No unnecessary clutter.") | renderString }}</span></div>
+    </div>
+    <div class="mh-hero__visual" aria-label="Prime Lane featured collection">
+      <div class="mh-orbit mh-orbit--one"></div><div class="mh-orbit mh-orbit--two"></div>
+      <div class="mh-hero-art"><span class="mh-art-kicker">PRIME LANE / THE EDIT</span><span class="mh-art-title">{{ properties.art_title | default("A better way to shop.") | renderString }}</span><span class="mh-art-foot">QUALITY · VALUE · DISCOVERY</span></div>
+      <span class="mh-float mh-float--top">THE PRIME COLLECTION</span><span class="mh-float mh-float--bottom">MADE FOR YOUR EVERYDAY</span>
+    </div>
+  </div>
+</section>
