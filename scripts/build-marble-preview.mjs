@@ -5,7 +5,7 @@ const env = nunjucks.configure(["scripts/fixtures", "sellauth-theme"], {
   autoescape: true,
   throwOnUndefined: false
 });
-env.addFilter("assetUrl", file => "/sellauth-theme/assets/" + String(file).replace(/^\\//, ""));
+env.addFilter("assetUrl", file => "/sellauth-theme/assets/" + String(file).split("/").pop());
 
 const products = [
   { name: "Prime Access", url: "/product/prime-access", image: "", price: "$9.99", description: "A considered digital essential, ready when you are." },
