@@ -33,6 +33,11 @@ page.on("pageerror", error => pageErrors.push(error.message));
 
 try {
   const base = `http://127.0.0.1:${address.port}/`;
+  await page.goto(base + "marble-preview.html", { waitUntil: "domcontentloaded" });
+  await page.locator(".mh-hero h1").waitFor();
+  assert.equal(await page.locator(".mh-product-card").count(), 4, "Marble preview should render four fixture products");
+  assert.equal(await page.locator(".marble-home").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(7, 23, 47)", "Marble preview theme CSS should load");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Marble preview must not overflow on desktop");
   await page.goto(base, { waitUntil: "domcontentloaded" });
   await page.locator("#product-grid .product-card").first().waitFor();
   assert.equal(await page.locator("#product-grid .product-card").count(), 4, "Homepage should render all configured demo products");
