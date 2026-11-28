@@ -1,0 +1,63 @@
+{# Marble-inspired homepage scaffold. Adapt variables to the generated SellAuth theme context. #}
+{% extends "layouts/layout.njk" %}
+
+{% block content %}
+<main class="marble-home">
+  <section class="mh-hero">
+    <div class="mh-container mh-hero__grid">
+      <div class="mh-hero__copy">
+        <p class="mh-eyebrow">CURATED DIGITAL GOODS</p>
+        <h1>Everything you need.<br><em>Nothing you don't.</em></h1>
+        <p class="mh-lede">Discover thoughtfully selected products, instant delivery and a shopping experience made simple.</p>
+        <div class="mh-actions">
+          <a class="mh-button mh-button--dark" href="/products">Explore products <span aria-hidden="true">↗</span></a>
+          <a class="mh-text-link" href="#why-us">Why shop with us</a>
+        </div>
+        <div class="mh-proof"><span class="mh-proof__stars">★★★★★</span><span>Trusted by customers worldwide</span></div>
+      </div>
+      <div class="mh-hero__visual" aria-label="Featured collection">
+        <div class="mh-orbit mh-orbit--one"></div><div class="mh-orbit mh-orbit--two"></div>
+        <div class="mh-hero-art">
+          <span class="mh-art-kicker">THE EDIT</span>
+          <span class="mh-art-title">A better<br>way to shop.</span>
+          <span class="mh-art-foot">QUALITY · VALUE · INSTANT</span>
+        </div>
+        <span class="mh-float mh-float--top">NEW COLLECTION</span>
+        <span class="mh-float mh-float--bottom">MADE FOR YOU</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mh-marquee" aria-label="Store benefits">
+    <div class="mh-marquee__track"><span>INSTANT DELIVERY</span><i>✳</i><span>SECURE CHECKOUT</span><i>✳</i><span>CURATED QUALITY</span><i>✳</i><span>INSTANT DELIVERY</span><i>✳</i><span>SECURE CHECKOUT</span></div>
+  </section>
+
+  <section class="mh-section" id="products">
+    <div class="mh-container">
+      <div class="mh-section-head"><div><p class="mh-eyebrow">THE COLLECTION</p><h2>Find your next <em>favourite.</em></h2></div><a class="mh-text-link" href="/products">View all products ↗</a></div>
+      <div class="mh-product-grid">
+        {% if products %}
+          {% for product in products %}
+            {% include "snippets/product-card.njk" %}
+          {% endfor %}
+        {% else %}
+          <div class="mh-empty"><span>01 — 04</span><h3>Your collection starts here.</h3><p>Add products in your SellAuth dashboard and they will appear in this section once the theme context is connected.</p></div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="mh-benefits" id="why-us">
+    <div class="mh-container mh-benefit-grid">
+      <div><p class="mh-eyebrow">THE MARBLE STANDARD</p><h2>Thoughtful by<br><em>design.</em></h2></div>
+      <article><span>01</span><h3>Instant access</h3><p>Get what you came for without unnecessary waiting.</p></article>
+      <article><span>02</span><h3>Secure by nature</h3><p>Checkout is handled by the SellAuth platform.</p></article>
+      <article><span>03</span><h3>Here to help</h3><p>Clear information and support when you need it.</p></article>
+    </div>
+  </section>
+
+  <section class="mh-quote">
+    <div class="mh-container"><p class="mh-eyebrow">A NOTE FROM US</p><blockquote>“The best experience is the one that feels effortless.”</blockquote><span>THE MARBLE EDIT</span></div>
+  </section>
+</main>
+{% endblock %}
