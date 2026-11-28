@@ -23,7 +23,7 @@ const sections = template.components_order.map(componentId => {
     products
   });
 }).join("\n");
-const shell = \`<!doctype html>
+const shell = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -49,9 +49,9 @@ const shell = \`<!doctype html>
     <a class="preview-brand" href="/marble-preview.html">PRIME <span>LANE.</span></a>
     <nav class="preview-nav" aria-label="Preview navigation"><a href="#products">Collection</a><a href="#why-us">Our standard</a><a href="#why-us">About</a></nav>
   </header>
-  \${sections}
+  ${sections}
   <footer class="preview-footer">PRIME LANE · MARBLE-STYLE STOREFRONT PREVIEW</footer>
 </body>
-</html>\`;
+</html>`;
 fs.writeFileSync("marble-preview.html", shell);
 console.log("Rendered marble-preview.html from SellAuth components and settings.default.json");
