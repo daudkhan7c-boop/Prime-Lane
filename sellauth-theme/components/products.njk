@@ -1,0 +1,14 @@
+<section class="mh-section component" id="products" data-component-id="{{ componentId }}">
+  <div class="mh-container">
+    <div class="mh-section-head"><div><p class="mh-eyebrow">{{ properties.eyebrow | default("THE COLLECTION") | renderString }}</p><h2>{{ properties.title | default("Find your next") | renderString }} <em>{{ properties.emphasis | default("favourite.") | renderString }}</em></h2></div><a class="mh-text-link" href="{{ '/products' | shopUrl }}">{{ properties.link_text | default("View all products ↗") | renderString }}</a></div>
+    <div class="mh-product-grid">
+      {% if products %}
+        {% for product in products %}
+          {% render_snippet "product-card.njk", product=product %}
+        {% endfor %}
+      {% else %}
+        <div class="mh-empty"><span>THE PRIME LANE COLLECTION</span><h3>New finds are on the way.</h3><p>There are no products available right now. Check back soon.</p></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
