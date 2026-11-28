@@ -5,9 +5,13 @@ Prime Lane currently has two distinct deliverables:
 1. **Standalone preview** — root `index.html`, `styles.css`, `app.js` and `store-config.js`. This is a browser preview only. It uses sample products and does not process real orders.
 2. **SellAuth-native theme source** — `sellauth-theme/`. This contains a Nunjucks homepage, reusable product card, responsive dark storefront styling and small progressive-enhancement script, designed against the public Glow demo's page structure and native SellAuth cart/login behavior.
 
-## Open the standalone preview
+## Open the previews
 
-Run VS Code Live Server from the repository root and open `index.html`. Internal preview routes are handled through query parameters so navigation works on static hosting without an SPA rewrite. The preview is not a production checkout.
+Run VS Code Live Server from the repository root:
+- `marble-preview.html` is the Marble-style storefront rendered from the SellAuth Nunjucks homepage template using clearly labelled sample products and a test-only layout.
+- `index.html` is the separate interactive storefront prototype with cart, search, product-detail and route demonstrations.
+
+Neither preview is connected to live SellAuth products or payment processing. Regenerate the Marble preview after template changes with `npm run preview:marble`.
 
 ## SellAuth theme integration
 
