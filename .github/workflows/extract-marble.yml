@@ -1,0 +1,33 @@
+name: Extract Marble starter
+on:
+  push:
+    paths:
+      - ".github/workflows/extract-marble.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract starter ZIP
+        run: |
+          test -f marble-sellauth-starter.zip
+          mkdir -p marble-source
+          unzip -o marble-sellauth-starter.zip -d /tmp/marble-unpacked
+          cp -R /tmp/marble-unpacked/marble-sellauth-starter/. marble-source/
+          find marble-source -maxdepth 3 -type f -print
+      - name: Commit extracted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marble-source
+          if git diff --cached --quiet; then
+            echo "No extracted source changes."
+          else
+            git commit -m "Extract Marble starter source"
+            git push
+          fi
