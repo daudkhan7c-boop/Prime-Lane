@@ -1,49 +1,47 @@
 # Prime Lane — SellAuth theme source
 
-This folder is the SellAuth-native Nunjucks theme layer. The root-level `index.html`, `styles.css` and `app.js` are only a standalone visual preview; they are not the production SellAuth theme.
+This folder contains the SellAuth-native Nunjucks homepage and its theme assets. The root-level `index.html` is a separate standalone storefront prototype; it is not the SellAuth theme.
 
-## Included here
+## Included
 - `templates/home.njk`: homepage extending the generated SellAuth layout
-- `snippets/product-card.njk`: product card using the SellAuth product context shown in the official starter
-- `assets/prime-lane.css`: responsive dark storefront design
-- `assets/prime-lane.js`: progressive enhancement and accessible FAQ behavior
+- `snippets/product-card.njk`: reusable product card
+- `snippets/prime-lane-assets.njk`: stylesheet and deferred script tags
+- `assets/prime-lane.css`: responsive Prime Lane styling based on the Marble editorial layout
+- `assets/prime-lane.js`: progressive enhancement and reduced-motion-aware reveal effects
 
-## Required integration step
+## Required SellAuth integration
 
-SellAuth themes use Nunjucks and a generated base theme. Do not upload this folder as a complete theme yet: `layouts/layout.njk` and the platform's other page templates must come from the theme generated or pulled from your SellAuth account. Their exact context and global controls must be preserved.
+Do not upload this folder as a complete theme. SellAuth's generated theme supplies the base layout, product pages, cart, checkout, customer login/OTP, and platform routes. Those files must be pulled from your own SellAuth account and preserved.
 
-Official workflow:
+1. Install and authenticate the official CLI in your Codespace:
+   ```bash
+   npm install -g sellauth-theme-cli
+   sellauth-theme login
+   sellauth-theme list-ids
+   sellauth-theme pull --theme YOUR_THEME_ID
+   ```
+2. Copy the files from this folder into the pulled theme, preserving its generated layout and all native templates.
+3. In the generated `layouts/layout.njk`, include `snippets/prime-lane-assets.njk` **inside the document `<head>`**, before `</head>`. Do not include it inside the homepage content block.
+4. Merge the content of `templates/home.njk` into the generated theme's homepage template, keeping the generated layout inheritance and any required platform blocks.
+5. Check the real theme context for product URLs, names, images, prices, and descriptions. The product-card snippet currently uses the same `product.url`, `product.name`, `product.image`, `product.price`, and `product.description` fields as the supplied starter, but these must be confirmed against the theme pulled from your account.
+6. Run `sellauth-theme watch --theme YOUR_THEME_ID` and inspect the actual SellAuth preview on desktop and mobile.
 
-```bash
-npm install -g sellauth-theme-cli
-sellauth-theme login
-sellauth-theme list-ids
-sellauth-theme pull --theme YOUR_THEME_ID
-```
+The repository's **Marble Preview** is rendered from the same Nunjucks homepage with fixture products and a test-only layout. It verifies our template output, not SellAuth's private generated layout or live store context.
 
-Copy the files in this folder into the pulled theme, keeping the generated `layouts/layout.njk`. The asset include is provided in `snippets/prime-lane-assets.njk`; include it in the generated layout's `<head>` block (the CSS loads there and the JS is deferred), then run:
-
-```bash
-sellauth-theme watch --theme YOUR_THEME_ID
-```
-
-Review the real preview on desktop and mobile. Only after verifying product, cart, checkout, customer login/OTP, and all platform routes should you run:
-
+Only after verifying product pages, cart, checkout, customer login/OTP, and all platform routes should you run:
 ```bash
 sellauth-theme push --theme YOUR_THEME_ID
 sellauth-theme apply --theme YOUR_THEME_ID
-```
+``
 
 ## Checkout and email OTP
 
-The SellAuth-hosted cart, checkout and customer login should remain native. The Glow reference uses the platform's six-digit email-code login; this theme does not generate or pretend to send OTPs. Do not put SellAuth API keys in browser JavaScript. If a separate guest-checkout OTP gate is required beyond the platform's native checkout/login behavior, it needs an agreed server-side flow and email provider configuration.
+Keep SellAuth-hosted cart, checkout, and customer login native. Do not generate fake OTPs or simulate payment success. Never put SellAuth API keys, webhook secrets, or email-provider credentials in browser JavaScript. A separate guest-checkout OTP gate beyond the platform's native flow needs a server-side design and configured email provider.
 
 ## Before launch
 
-- Replace brand copy only where actual store operations differ.
-- Verify the generated theme's product context and image/price fields.
-- Confirm real product catalog, stock, variants and prices in the dashboard.
-- Confirm checkout methods and fulfilment on a test order.
-- Review and publish the store's actual Terms, Privacy and Refund policies.
-- Test all platform routes, mobile navigation, keyboard access and reduced-motion behavior.
-- Do not publish invented customer reviews, ratings, delivery promises or payment claims.
+- Confirm the real product catalog, stock, variants, prices, and product context.
+- Confirm payment methods and fulfilment with a test order.
+- Review and publish the store's actual Terms, Privacy, and Refund policies.
+- Test every platform route, mobile navigation, keyboard access, and reduced-motion behavior.
+- Do not publish invented customer reviews, ratings, delivery promises, or payment claims.
